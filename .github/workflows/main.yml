@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'MyKhata_Android_CloudBuild.zip'
+      - 'KhushiKhata_PDF_Report_Update.zip'
       - '.github/workflows/main.yml'
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir -p project
-          unzip -q MyKhata_Android_CloudBuild.zip -d project
+          unzip -q KhushiKhata_PDF_Report_Update.zip -d project
       
       - name: Set Java and Kotlin targets to 17
         run: |
