@@ -29,7 +29,25 @@ jobs:
         run: |
           mkdir -p project
           unzip -q MyKhata_Android_CloudBuild.zip -d project
-
+      
+      - name: Set Java and Kotlin targets to 17
+        run: |
+          python3 - <<'PY'
+          p = 'project/app/build.gradle.kts'
+          s = open(p).read()
+          s = s.replace(
+              '    buildFeatures { compose = true }',
+              '''    compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+              buildFeatures { compose = true }'''
+          )
+          open(p, 'w').write(s)
+          PY
       - name: Build debug APK
         run: gradle -p project assembleDebug
 
