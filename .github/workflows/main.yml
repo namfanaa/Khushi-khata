@@ -33,7 +33,7 @@ jobs:
       - name: Set Java and Kotlin targets to 17
         run: |
           python3 - <<'PY'
-          p = 'project/app/build.gradle.kts'
+          p = 'project/MyKhata_ExpenseTracker/app/build.gradle.kts'
           s = open(p).read()
           s = s.replace(
               '    buildFeatures { compose = true }',
@@ -49,7 +49,7 @@ jobs:
           open(p, 'w').write(s)
           PY
       - name: Build debug APK
-        run: gradle -p project assembleDebug
+        run: gradle -p project/MyKhata_ExpenseTracker assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
